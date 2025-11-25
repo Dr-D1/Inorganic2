@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alkali Metals (Group I) Study Guide</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Font 'Roboto Mono' -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Lofi Theme & Animations */
+        :root {
+            --bg-dark: #1e1b2e; /* Dark purple/blue */
+            --bg-mid: #2a2a4a;   /* Slightly lighter purple */
+            --bg-light: #44446a; /* Accent purple */
+            --text-main: #e0e0ff; /* Soft lavender white */
+            --text-secondary: #a0a0c0; /* Muted purple-gray */
+            --accent-pink: #ff79c6;
+            --accent-purple: #bd93f9;
+            --accent-blue: #8be9fd;
+            --correct-green: #50fa7b;
+            --incorrect-red: #ff5555;
+            --gold: #f1c40f;
+        }
+
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            /* Lofi GIF Background */
+            background-image: url('https://i.pinimg.com/originals/1e/e0/65/1ee065e890886c55d61f9d458694857c.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Main content container with translucent background */
+        .main-container {
+            background-color: rgba(30, 27, 46, 0.95);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        h1 {
+            border-bottom: 2px solid var(--accent-purple);
+            padding-bottom: 8px;
+        }
+
+        /* Collapsible Section Button */
+        .section-toggle {
+            background-color: var(--bg-mid);
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            position: relative;
+            text-align: left;
+        }
+        .section-toggle:hover {
+            background-color: var(--bg-light);
+            color: var(--accent-pink);
+        }
+        .section-toggle::after {
+            content: '▼';
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(0deg);
+            transition: transform 0.3s ease;
+            color: var(--accent-purple);
+        }
+        .section-toggle.open::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .section-content {
+            background-color: rgba(42, 42, 74, 0.7);
+            border: 1px solid var(--bg-light);
+            border-top: none;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            border-bottom: 2px dotted var(--accent-pink);
+            cursor: help;
+            color: var(--accent-pink);
+            font-weight: 500;
+        }
+        .tooltip::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 130%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--accent-purple);
+            color: var(--bg-dark);
+            padding: 8px 12px;
+            border-radius: 6px;
+            width: 280px;
+            text-align: center;
+            font-size: 0.875rem;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .tooltip:hover::after {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Click to Reveal */
+        .reveal-text {
+            background-color: var(--bg-light);
+            color: var(--bg-light);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0 4px;
+            user-select: none;
+        }
+        .reveal-text:hover {
+            background-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+        .reveal-text.revealed {
+            background-color: transparent;
+            color: var(--accent-pink);
+            font-weight: 700;
+            cursor: default;
+        }
+
+        /* Simple CSS Flexbox Mind Map */
+        .mindmap-simple {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .mm-root {
+            background: var(--accent-purple);
+            color: var(--bg-dark);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 0 10px var(--accent-purple);
+            z-index: 2;
+        }
+        .mm-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            position: relative;
+        }
+        .mm-item {
+            background: var(--bg-mid);
+            border: 2px solid var(--accent-blue);
+            padding: 15px;
+            border-radius: 10px;
+            width: 220px;
+            text-align: center;
+            position: relative;
+        }
+        /* Simple connecting lines */
+        .mm-row::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: var(--accent-blue);
+            opacity: 0.5;
+        }
+        
+        /* Drag and Drop Sorter */
+        .sorter-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .sorter-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 8px;
+            border: 2px dashed var(--bg-light);
+            min-height: 50px;
+        }
+        .sorter-item {
+            background-color: var(--accent-blue);
+            color: var(--bg-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: grab;
+            font-weight: 700;
+            user-select: none;
+        }
+        .sorter-item:active {
+            cursor: grabbing;
+            opacity: 0.7;
+        }
+        .sorter-dropzones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+        }
+        .sorter-zone {
+            flex: 1;
+            min-width: 200px;
+            min-height: 150px;
+            border: 3px dashed var(--bg-light);
+            border-radius: 8px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+        .sorter-zone.drag-over {
+            border-style: solid;
+            transform: scale(1.03);
+            box-shadow: 0 0 15px var(--accent-purple);
+        }
+        .sorter-feedback {
+            font-size: 0.875rem;
+            text-align: center;
+            margin-top: 0.5rem;
+            font-weight: 700;
+            display: none;
+        }
+        .sorter-feedback.correct { color: var(--correct-green); display: block; }
+        .sorter-feedback.incorrect { color: var(--incorrect-red); display: block; }
+
+        /* Flashcard */
+        .flashcard-container { perspective: 1000px; margin-bottom: 1rem; }
+        .flashcard {
+            width: 100%; height: 250px; position: relative;
+            transform-style: preserve-3d; transition: transform 0.6s; cursor: pointer;
+        }
+        .flashcard.is-flipped { transform: rotateY(180deg); }
+        .flashcard-face {
+            position: absolute; width: 100%; height: 100%;
+            -webkit-backface-visibility: hidden; backface-visibility: hidden;
+            display: flex; justify-content: center; align-items: center;
+            padding: 1.5rem; border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); text-align: center;
+        }
+        .flashcard-front { background-color: var(--bg-mid); border: 2px solid var(--accent-purple); }
+        .flashcard-back { background-color: var(--bg-light); border: 2px solid var(--accent-blue); transform: rotateY(180deg); }
+        .flashcard-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+        .flashcard-nav button {
+            background-color: var(--accent-purple); color: var(--bg-dark);
+            font-weight: 700; padding: 0.5rem 1rem; border-radius: 6px;
+        }
+
+        /* Quiz */
+        .quiz-question {
+            background-color: var(--bg-mid);
+            border: 1px solid var(--bg-light);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+        }
+        .quiz-option {
+            display: block; background-color: var(--bg-light);
+            padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 0.5rem;
+            cursor: pointer; transition: all 0.2s ease; border: 2px solid transparent;
+        }
+        .quiz-option:hover { background-color: #5a5a8a; }
+        .quiz-option input[type="radio"] { display: none; }
+        .quiz-option input[type="radio"]:checked + span { color: var(--accent-pink); font-weight: 700; }
+        .quiz-option.correct { border-color: var(--correct-green); background-color: rgba(80, 250, 123, 0.2); }
+        .quiz-option.incorrect { border-color: var(--incorrect-red); background-color: rgba(255, 85, 85, 0.2); }
+        
+        .feedback { margin-top: 0.75rem; padding: 0.75rem; border-radius: 6px; font-size: 0.875rem; }
+        .feedback.correct { background-color: rgba(80, 250, 123, 0.1); color: var(--correct-green); }
+        .feedback.incorrect { background-color: rgba(255, 85, 85, 0.1); color: var(--incorrect-red); }
+
+        #submit-quiz {
+            background-color: var(--accent-purple); color: var(--bg-dark);
+            font-weight: 700; padding: 0.75rem 1.5rem; border-radius: 8px;
+            transition: all 0.3s ease; font-size: 1.125rem;
+        }
+        #submit-quiz:hover { background-color: var(--accent-pink); box-shadow: 0 0 15px var(--accent-pink); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="main-container max-w-5xl mx-auto rounded-lg shadow-2xl p-6 md:p-10">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl mb-4 text-shadow-lg">
+                Alkali Metals (Group I)
+            </h1>
+            <h2 class="text-xl md:text-2xl text-pink-400">Lithium, Sodium, Potassium</h2>
+            <p class="text-lg mt-2" style="color: var(--text-secondary);">Dr. Mohammed E. Draz</p>
+        </header>
+
+        <!-- Section 1: Introduction to Alkali Metals -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                1. Introduction & General Properties
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <p class="mb-4 text-lg">
+                    <strong>Alkali Metals (Group I):</strong> Lithium (Li), Sodium (Na), Potassium (K), Rubidium (Rb), Cesium (Cs), Francium (Fr).
+                </p>
+                
+                <h3 class="text-xl mb-3 mt-6">Chemical Properties</h3>
+                <ul class="list-disc list-inside space-y-2 mb-4" style="color: var(--text-secondary);">
+                    <li><strong>s-block metals:</strong> Have 1 electron in the outer shell (s-type).</li>
+                    <li><strong>Ion formation:</strong> Loss of s-electron forms a monocationic ion (<span class="text-pink-400">M⁺</span>).</li>
+                    <li><strong>Reactivity:</strong> Increases down the group.
+                        <ul class="list-circle list-inside ml-6 mt-1">
+                            <li><span class="text-green-400">Lithium:</span> Lowest reactivity.</li>
+                            <li><span class="text-red-400">Cesium:</span> Highest reactivity.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Storage:</strong> All (except Lithium sometimes) must be stored in <span class="reveal-text" data-reveal="Mineral Oil">????</span> to prevent oxidation.</li>
+                    <li><strong>Reaction with Water:</strong> Violent! Forms Metal Hydroxide + Hydrogen gas ($2Li + 2H_2O \rightarrow 2LiOH + H_2$).</li>
+                </ul>
+
+                <h3 class="text-xl mb-3 mt-6">Pharmaceutical Use</h3>
+                <p class="mb-4">Metals themselves are too reactive. Only their <strong>salts</strong> (halides, oxides, carbonates, citrates) are used.</p>
+            </div>
+        </div>
+
+        <!-- Section 2: Lithium -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                2. Lithium (Li) - The Mood Stabilizer
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <p class="mb-4"><strong>Clinical Use:</strong> Gold standard for treatment and prophylaxis of <span class="text-pink-400">Bipolar Disorder (BD)</span>.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="p-4 border border-red-500 rounded-lg">
+                        <h4 class="text-lg text-center mb-2 text-red-300">Mania</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>Euphoria</li>
+                            <li>Reduced sleep</li>
+                            <li>Rapid speech</li>
+                            <li>Risky behavior</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 border border-blue-500 rounded-lg">
+                        <h4 class="text-lg text-center mb-2 text-blue-300">Depression</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>Sadness / Hopelessness</li>
+                            <li>Fatigue</li>
+                            <li>Loss of interest</li>
+                            <li>Suicidal thoughts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 class="text-xl mb-3">Mechanism of Action</h3>
+                <div class="mindmap-simple">
+                    <div class="mm-root">Lithium Mechanism</div>
+                    <div class="mm-row">
+                        <div class="mm-item">
+                            <h4 class="text-red-300">In Mania</h4>
+                            <p class="text-xs mt-2">Reduces dopamine activity.</p>
+                            <p class="text-xs">Decreases IP3/DAG signaling (Inhibits IMPase).</p>
+                        </div>
+                        <div class="mm-item">
+                            <h4 class="text-blue-300">In Depression</h4>
+                            <p class="text-xs mt-2">Enhances serotonin release.</p>
+                            <p class="text-xs">Inhibits GSK-3 (Neuroprotective, inhibits apoptosis).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-xl mb-3 mt-6">Clinical Profile</h3>
+                <ul class="list-disc list-inside space-y-2 mb-4" style="color: var(--text-secondary);">
+                    <li><strong>Advantages:</strong> Highly effective, Suicide prevention, Neuroprotective, Inexpensive.</li>
+                    <li><strong>Disadvantages:</strong> Narrow therapeutic index (requires monitoring), Delayed onset (days-weeks).</li>
+                    <li><strong>Contraindications:</strong> Renal impairment, Pregnancy.</li>
+                    <li><strong>Drug Interactions:</strong> <span class="text-red-400">NSAIDs, Diuretics, ACE Inhibitors</span> (all increase Li levels).</li>
+                    <li><strong>Side Effects:</strong> Polydipsia (thirst), Polyuria (urination), Nausea, Tremors.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 3: Sodium -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                3. Sodium (Na) - The Extracellular King
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <p class="mb-4">Most abundant cation in <span class="text-green-400">Extracellular Fluid (>90%)</span>.</p>
+                
+                <h3 class="text-xl mb-3">Roles</h3>
+                <ul class="list-disc list-inside space-y-1 mb-4">
+                    <li>Maintains fluid volume & osmotic balance.</li>
+                    <li>Nerve impulse transmission.</li>
+                    <li>Muscle contraction.</li>
+                </ul>
+
+                <h3 class="text-xl mb-3">Kidney Regulation (Loop of Henle)</h3>
+                <p class="mb-2 text-sm">Kidneys filter 150-180L plasma daily. Sodium is reabsorbed to maintain homeostasis.</p>
+                <div class="mindmap-simple">
+                    <div class="mm-root">Loop of Henle</div>
+                    <div class="mm-row">
+                        <div class="mm-item">
+                            <h4 class="text-blue-300">Descending Limb</h4>
+                            <p class="text-xs mt-2">Permeable to WATER.</p>
+                            <p class="text-xs">NOT permeable to Na.</p>
+                            <p class="text-xs text-gray-400">(Concentrates urine)</p>
+                        </div>
+                        <div class="mm-item">
+                            <h4 class="text-yellow-300">Ascending Limb</h4>
+                            <p class="text-xs mt-2">Permeable to Na.</p>
+                            <p class="text-xs">NOT permeable to water.</p>
+                            <p class="text-xs text-gray-400">(Dilutes urine)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-xl mb-3 mt-6">Dietary & Health</h3>
+                <ul class="list-disc list-inside space-y-2 mb-4">
+                    <li><strong>Source:</strong> Table salt. Used as a preservative (osmotic gradient stops bacteria).</li>
+                    <li><strong>Max Intake:</strong> 6g/day (Adults).</li>
+                    <li><strong>Hypernatremia (High Na):</strong> Hypertension, CV disease.</li>
+                    <li><strong>Hyponatremia (Low Na):</strong> Low BP, Dehydration, Muscle cramps.</li>
+                    <li><strong>Toxicity:</strong> Acute (Vomiting, Ulceration), Chronic (Kidney stones).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 4: Potassium -->
+        <div class="mb-4">
+            <button class="section-toggle w-full p-6 rounded-lg text-2xl font-bold flex justify-between items-center">
+                4. Potassium (K) - The Intracellular Power
+            </button>
+            <div class="section-content p-6 rounded-b-lg hidden">
+                <p class="mb-4">Mostly <span class="text-green-400">Intracellular (95%)</span>. Maintained by Na⁺/K⁺ pump. Isolated from Potash.</p>
+                
+                <h3 class="text-xl mb-3">Imbalances & Treatments</h3>
+                
+                <!-- Sorter for Potassium Conditions -->
+                <div class="sorter-container mt-6">
+                    <p class="text-center text-secondary mb-2">Drag the symptom/treatment to the condition:</p>
+                    <div id="sorter-items-pool" class="sorter-items">
+                        <div class="sorter-item" draggable="true" data-type="hypo">Muscle Weakness</div>
+                        <div class="sorter-item" draggable="true" data-type="hyper">Cardiac Arrest Risk</div>
+                        <div class="sorter-item" draggable="true" data-type="hypo">Caused by Loop Diuretics</div>
+                        <div class="sorter-item" draggable="true" data-type="hyper">Treat with Ca Gluconate</div>
+                        <div class="sorter-item" draggable="true" data-type="hypo">Treat with Oral KCl</div>
+                        <div class="sorter-item" draggable="true" data-type="hyper">Caused by Renal Failure</div>
+                    </div>
+
+                    <div class="sorter-dropzones w-full">
+                        <div class="sorter-zone" data-zone-type="hypo">
+                            <h4 class="text-blue-300 text-center">Hypokalemia (Low K)</h4>
+                            <div class="sorter-feedback"></div>
+                        </div>
+                        <div class="sorter-zone" data-zone-type="hyper">
+                            <h4 class="text-red-300 text-center">Hyperkalemia (High K)</h4>
+                            <div class="sorter-feedback"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="text-xl mb-3 mt-6">Specific Treatments</h3>
+                <ul class="list-disc list-inside space-y-2 text-secondary">
+                    <li><strong>Prevention of Hypokalemia:</strong> K-sparing diuretics (Spironolactone, Amiloride).</li>
+                    <li><strong>Urinary Tract Infections:</strong> Potassium Citrate (alkalinizes urine).</li>
+                    <li><strong>Hyperkalemia Emergency (>6.5):</strong> 
+                        <span class="text-white">IV Calcium Gluconate</span> (protects heart), Diuretics, Dialysis, Resins (Polystyrene sulfonate).
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Flashcards -->
+        <div class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center">Flashcards: Key Concepts</h2>
+            <div class="max-w-2xl mx-auto">
+                <div class="flashcard-container">
+                    <div id="flashcard" class="flashcard">
+                        <div class="flashcard-face flashcard-front">
+                            <span id="flashcard-front-text" class="text-xl md:text-2xl font-bold"></span>
+                        </div>
+                        <div class="flashcard-face flashcard-back">
+                            <span id="flashcard-back-text" class="text-lg md:text-xl"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-nav">
+                    <button id="prev-card">Previous</button>
+                    <span id="flashcard-counter">Card 1</span>
+                    <button id="next-card">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 50 Question Quiz -->
+        <div class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center">Comprehensive 50-Question Quiz</h2>
+            <p class="text-center mb-6 text-secondary">Test your mastery of Alkali Metals.</p>
+            
+            <form id="quiz-form" class="space-y-6">
+                <!-- Questions injected via JS -->
+            </form>
+
+            <div class="text-center mt-8">
+                <button type="submit" form="quiz-form" id="submit-quiz" class="w-full md:w-auto">Grade My Quiz!</button>
+            </div>
+
+            <div id="quiz-results" class="mt-8 p-6 rounded-lg hidden text-center border border-accent-purple">
+                <h3 id="quiz-score" class="text-3xl font-bold mb-4"></h3>
+                <p id="quiz-summary" class="text-lg text-secondary"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Collapsible Sections ---
+            const toggles = document.querySelectorAll('.section-toggle');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    toggle.classList.toggle('open');
+                    content.classList.toggle('hidden');
+                });
+            });
+
+            // --- Reveal Text ---
+            const revealSpans = document.querySelectorAll('.reveal-text');
+            revealSpans.forEach(span => {
+                span.addEventListener('click', () => {
+                    if (!span.classList.contains('revealed')) {
+                        span.textContent = span.getAttribute('data-reveal');
+                        span.classList.add('revealed');
+                    }
+                }, { once: true });
+            });
+
+            // --- Drag and Drop Sorter ---
+            const sorterItems = document.querySelectorAll('.sorter-item');
+            const dropZones = document.querySelectorAll('.sorter-zone');
+            let draggedItem = null;
+
+            sorterItems.forEach(item => {
+                item.addEventListener('dragstart', (e) => {
+                    draggedItem = item;
+                    setTimeout(() => item.style.opacity = '0.5', 0);
+                });
+                item.addEventListener('dragend', () => {
+                    if (draggedItem) draggedItem.style.opacity = '1';
+                    draggedItem = null;
+                });
+            });
+
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    if (draggedItem) {
+                        const correctZoneType = draggedItem.getAttribute('data-type');
+                        const droppedZoneType = zone.getAttribute('data-zone-type');
+                        const feedbackEl = zone.querySelector('.sorter-feedback');
+
+                        if (correctZoneType === droppedZoneType) {
+                            zone.appendChild(draggedItem);
+                            draggedItem.setAttribute('draggable', 'false');
+                            draggedItem.style.cursor = 'not-allowed';
+                            feedbackEl.textContent = 'Correct!';
+                            feedbackEl.className = 'sorter-feedback correct';
+                        } else {
+                            feedbackEl.textContent = 'Wrong category!';
+                            feedbackEl.className = 'sorter-feedback incorrect';
+                        }
+                        setTimeout(() => {
+                            feedbackEl.textContent = '';
+                            feedbackEl.className = 'sorter-feedback';
+                        }, 2000);
+                    }
+                });
+            });
+
+            // --- Flashcard Data ---
+            const flashcardData = [
+                { q: "Which Alkali Metal is the least reactive?", a: "Lithium (Li)" },
+                { q: "What is the primary clinical use of Lithium?", a: "Treatment and prophylaxis of Bipolar Disorder." },
+                { q: "What liquid are alkali metals stored in?", a: "Mineral Oil (to prevent oxidation)." },
+                { q: "What gas is produced when alkali metals react with water?", a: "Hydrogen gas (H₂)." },
+                { q: "What is Polydipsia?", a: "Excessive thirst (a side effect of Lithium)." },
+                { q: "Which part of the Loop of Henle is permeable to Sodium but NOT water?", a: "The Ascending Limb." },
+                { q: "What is the daily recommended intake of Sodium for adults?", a: "6 grams/day." },
+                { q: "Where is 95% of the body's Potassium found?", a: "Intracellular (inside cells)." },
+                { q: "Which drug class is a common cause of Hypokalemia?", a: "Loop and Thiazide Diuretics." },
+                { q: "What is the emergency treatment for severe Hyperkalemia to protect the heart?", a: "IV Calcium Gluconate." },
+                { q: "Lithium inhibits which enzyme to stabilize neuronal signaling?", a: "IMPase (Inositol monophosphatase)." },
+                { q: "Why is Sodium used in food preservation?", a: "Creates an osmotic gradient that prevents bacterial growth." },
+                { q: "What is Spironolactone?", a: "A Potassium-sparing diuretic." },
+                { q: "What is the main danger of severe Hyperkalemia?", a: "Cardiac arrest." },
+                { q: "Which alkali metal is the most abundant extracellular cation?", a: "Sodium (Na)." }
+            ];
+
+            let currentCard = 0;
+            const flashcard = document.getElementById('flashcard');
+            const frontText = document.getElementById('flashcard-front-text');
+            const backText = document.getElementById('flashcard-back-text');
+            const prevBtn = document.getElementById('prev-card');
+            const nextBtn = document.getElementById('next-card');
+            const counter = document.getElementById('flashcard-counter');
+
+            function updateFlashcard() {
+                frontText.innerHTML = flashcardData[currentCard].q;
+                backText.innerHTML = flashcardData[currentCard].a;
+                flashcard.classList.remove('is-flipped');
+                counter.textContent = `Card ${currentCard + 1} / ${flashcardData.length}`;
+                prevBtn.disabled = currentCard === 0;
+                nextBtn.disabled = currentCard === flashcardData.length - 1;
+            }
+
+            flashcard.addEventListener('click', () => flashcard.classList.toggle('is-flipped'));
+            prevBtn.addEventListener('click', () => { if (currentCard > 0) { currentCard--; updateFlashcard(); } });
+            nextBtn.addEventListener('click', () => { if (currentCard < flashcardData.length - 1) { currentCard++; updateFlashcard(); } });
+            
+            updateFlashcard();
+
+            // --- 50 Question Quiz Data ---
+            const quizQuestions = [
+                // Intro (1-8)
+                { q: "Which element is NOT an alkali metal?", options: ["Lithium", "Sodium", "Calcium", "Francium"], correct: 2 },
+                { q: "Alkali metals belong to which block of the periodic table?", options: ["s-block", "p-block", "d-block", "f-block"], correct: 0 },
+                { q: "How many electrons are in the outer shell of alkali metals?", options: ["1", "2", "7", "8"], correct: 0 },
+                { q: "What ion charge do alkali metals form?", options: ["-1", "+1", "+2", "-2"], correct: 1 },
+                { q: "Which alkali metal is the most reactive?", options: ["Lithium", "Sodium", "Potassium", "Cesium"], correct: 3 },
+                { q: "Why are alkali metals stored in mineral oil?", options: ["To keep them cold", "To prevent reaction with air/moisture", "To prevent evaporation", "To change their color"], correct: 1 },
+                { q: "What are the products of Sodium reacting with water?", options: ["Sodium Oxide + H2", "Sodium Hydroxide + H2", "Sodium Chloride + O2", "Sodium + H2O"], correct: 1 },
+                { q: "Which alkali metal reacts most slowly with water?", options: ["Lithium", "Sodium", "Potassium", "Rubidium"], correct: 0 },
+                
+                // Lithium (9-20)
+                { q: "Lithium is the gold standard treatment for:", options: ["Depression only", "Schizophrenia", "Bipolar Disorder", "Anxiety"], correct: 2 },
+                { q: "Which symptom characterizes Mania?", options: ["Fatigue", "Sadness", "Rapid speech", "Loss of interest"], correct: 2 },
+                { q: "Lithium's mechanism in Mania involves reducing:", options: ["Serotonin", "Dopamine activity", "GABA", "Acetylcholine"], correct: 1 },
+                { q: "Lithium inhibits which enzyme to decrease IP3 signaling?", options: ["IMPase", "GSK-3", "MAO", "COMT"], correct: 0 },
+                { q: "In depression, Lithium enhances the release of:", options: ["Dopamine", "Norepinephrine", "Serotonin", "Glutamate"], correct: 2 },
+                { q: "Lithium inhibits GSK-3, which promotes:", options: ["Apoptosis", "Neuroplasticity/Protection", "Dopamine release", "Kidney failure"], correct: 1 },
+                { q: "A major disadvantage of Lithium is:", options: ["Expensive", "Narrow therapeutic index", "High addiction risk", "Ineffective"], correct: 1 },
+                { q: "Lithium is contraindicated in:", options: ["Hypertension", "Renal impairment", "Asthma", "Diabetes"], correct: 1 },
+                { q: "Which drugs increase Lithium levels (interaction)?", options: ["Antibiotics", "NSAIDs & Diuretics", "Vitamins", "Antihistamines"], correct: 1 },
+                { q: "What is Polydipsia?", options: ["Excessive hunger", "Excessive thirst", "Excessive sleep", "Tremors"], correct: 1 },
+                { q: "What is Polyuria?", options: ["Excessive urination", "Kidney stones", "Difficulty urinating", "Bed wetting"], correct: 0 },
+                { q: "How long is the onset of action for Lithium?", options: ["Immediate", "Hours", "Days to Weeks", "Months"], correct: 2 },
+
+                // Sodium (21-35)
+                { q: "Sodium is the most abundant cation in:", options: ["Intracellular fluid", "Extracellular fluid", "Nucleus", "Mitochondria"], correct: 1 },
+                { q: "Which is NOT a role of Sodium?", options: ["Osmotic balance", "Muscle contraction", "Oxygen transport", "Nerve impulse"], correct: 2 },
+                { q: "In Osmosis, water moves towards:", options: ["Low salt concentration", "High salt concentration", "Low temperature", "High pressure"], correct: 1 },
+                { q: "The Descending Limb of the Loop of Henle is permeable to:", options: ["Sodium only", "Water only", "Both", "Neither"], correct: 1 },
+                { q: "The Ascending Limb of the Loop of Henle is permeable to:", options: ["Sodium only", "Water only", "Both", "Neither"], correct: 0 },
+                { q: "What is the recommended daily intake of salt?", options: ["2g", "6g", "10g", "15g"], correct: 1 },
+                { q: "High salt concentration prevents bacteria growth by causing:", options: ["Lysis", "Osmotic dehydration (plasmolysis)", "Mutation", "Swelling"], correct: 1 },
+                { q: "Hypernatremia refers to:", options: ["High Sodium", "Low Sodium", "High Potassium", "Low Potassium"], correct: 0 },
+                { q: "A symptom of Hyponatremia is:", options: ["High Blood Pressure", "Muscle cramps", "Weight gain", "Hyperactivity"], correct: 1 },
+                { q: "Chronic sodium toxicity may increase risk of:", options: ["Liver failure", "Kidney stones", "Lung cancer", "Anemia"], correct: 1 },
+                { q: "Acute sodium toxicity causes:", options: ["Euphoria", "Vomiting & GI ulceration", "Sleepiness", "Hair loss"], correct: 1 },
+                { q: "Table salt is primarily:", options: ["KCl", "NaCl", "LiCl", "CaCl2"], correct: 1 },
+                { q: "What % of plasma is filtered daily by kidneys?", options: ["10L", "50L", "150-180L", "500L"], correct: 2 },
+                { q: "Sodium works with Potassium to establish:", options: ["DNA structure", "Electrochemical gradients", "Bone density", "Blood clotting"], correct: 1 },
+                { q: "Which solution has a higher salt concentration than the cell?", options: ["Isotonic", "Hypotonic", "Hypertonic", "Gin & Tonic"], correct: 2 },
+
+                // Potassium (36-50)
+                { q: "Potassium is primarily found:", options: ["In plasma", "Intracellularly", "In bone", "In stomach acid"], correct: 1 },
+                { q: "Elemental Potassium reacts with water to form:", options: ["Nothing", "K+ ions (violently)", "Solid crystals", "Ice"], correct: 1 },
+                { q: "Potassium was first isolated from:", options: ["Saltwater", "Potash", "Bananas", "Rocks"], correct: 1 },
+                { q: "KBrO3 is used as a:", options: ["Fertilizer", "Flour improver", "Painkiller", "Antibiotic"], correct: 1 },
+                { q: "Hypokalemia is caused by:", options: ["High intake", "Loop/Thiazide diuretics", "Sleeping", "Vitamin C"], correct: 1 },
+                { q: "Which diuretic is Potassium-sparing?", options: ["Furosemide", "HCTZ", "Spironolactone", "Mannitol"], correct: 2 },
+                { q: "Potassium Citrate is used to:", options: ["Treat depression", "Alkalinize urine (treat UTI symptoms)", "Lower BP", "Sedate patients"], correct: 1 },
+                { q: "Hyperkalemia is defined as K+ levels above:", options: ["3.5 mmol/L", "4.0 mmol/L", "5.0 mmol/L", "10.0 mmol/L"], correct: 2 },
+                { q: "Severe Hyperkalemia (>6.5) risks:", options: ["Cardiac arrest", "Liver failure", "Blindness", "Deafness"], correct: 0 },
+                { q: "IV Calcium Gluconate is used in Hyperkalemia to:", options: ["Lower K+ levels", "Protect the heart", "Increase urination", "Sedate the patient"], correct: 1 },
+                { q: "Polystyrene Sulfonate (Resins) works by:", options: ["Binding K+ in the gut", "Protecting the heart", "Dilating vessels", "Blocking Na+"], correct: 0 },
+                { q: "Patients with which condition are at high risk for Hyperkalemia?", options: ["Liver disease", "Renal (Kidney) failure", "Lung disease", "Skin infection"], correct: 1 },
+                { q: "KHSO3 is used as:", options: ["Fertilizer", "Food preservative", "Explosive", "Dye"], correct: 1 },
+                { q: "The Na+/K+ pump maintains high K+ where?", options: ["Outside the cell", "Inside the cell", "In the lymph", "In the urine"], correct: 1 },
+                { q: "ECG abnormalities are a sign of:", options: ["Mild hypokalemia", "Severe Hyperkalemia", "Normal health", "Vitamin deficiency"], correct: 1 }
+            ];
+
+            // Render Quiz
+            const quizForm = document.getElementById('quiz-form');
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.innerHTML = `
+                    <p class="text-lg font-semibold mb-4">${index + 1}. ${q.q}</p>
+                    ${q.options.map((opt, i) => `
+                        <label class="quiz-option">
+                            <input type="radio" name="q${index}" value="${i}">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                    <div class="feedback hidden"></div>
+                `;
+                quizForm.appendChild(questionDiv);
+            });
+
+            // Grade Quiz
+            quizForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let score = 0;
+                
+                quizQuestions.forEach((q, index) => {
+                    const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                    const feedback = quizForm.children[index].querySelector('.feedback');
+                    const options = quizForm.children[index].querySelectorAll('.quiz-option');
+                    
+                    options.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+                    
+                    if (selected) {
+                        if (parseInt(selected.value) === q.correct) {
+                            score++;
+                            selected.parentElement.classList.add('correct');
+                            feedback.textContent = "Correct!";
+                            feedback.className = "feedback correct";
+                        } else {
+                            selected.parentElement.classList.add('incorrect');
+                            options[q.correct].classList.add('correct');
+                            feedback.textContent = `Incorrect. Correct answer: ${q.options[q.correct]}`;
+                            feedback.className = "feedback incorrect";
+                        }
+                    } else {
+                         options[q.correct].classList.add('correct');
+                         feedback.textContent = `Missed. Correct answer: ${q.options[q.correct]}`;
+                         feedback.className = "feedback incorrect";
+                    }
+                    feedback.classList.remove('hidden');
+                });
+
+                const resultsDiv = document.getElementById('quiz-results');
+                document.getElementById('quiz-score').textContent = `You scored ${score} out of ${quizQuestions.length}`;
+                
+                let msg = "";
+                if(score === 50) msg = "Perfect Score! You're an expert! 🧪";
+                else if(score > 40) msg = "Excellent work! Almost perfect.";
+                else if(score > 30) msg = "Good job! Review the missed concepts.";
+                else msg = "Keep studying! You can do it.";
+                
+                document.getElementById('quiz-summary').textContent = msg;
+                resultsDiv.classList.remove('hidden');
+                resultsDiv.scrollIntoView({ behavior: 'smooth' });
+            });
+
+        });
+    </script>
+</body>
+</html>
